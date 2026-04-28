@@ -2,6 +2,7 @@ package com.example.maktaba.domain.usecase
 
 import com.example.maktaba.data.model.Book
 import com.example.maktaba.data.repository.BookRepository
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Use Case for getting books
@@ -17,7 +18,7 @@ class GetBooksUseCase(
      * Execute the use case to get all books
      * @return List of all books from the repository
      */
-    operator fun invoke(): List<Book> {
+    operator fun invoke(): Flow<List<Book>> {
         return bookRepository.getAllBooks()
     }
 }

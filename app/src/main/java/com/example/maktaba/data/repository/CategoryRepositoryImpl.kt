@@ -1,8 +1,9 @@
 package com.example.maktaba.data.repository
 
 import com.example.maktaba.data.model.Category
+import javax.inject.Inject
 
-class CategoryRepositoryImpl : CategoryRepository {
+class CategoryRepositoryImpl @Inject constructor() : CategoryRepository {
 
     private val categoriesList = listOf(
         Category(
@@ -31,7 +32,7 @@ class CategoryRepositoryImpl : CategoryRepository {
             description = "Books about software design and development processes"
         )
     )
-    
+
     override fun getAllCategories(): List<Category> {
         return categoriesList
     }

@@ -1,6 +1,7 @@
 package com.example.maktaba.data.repository
 
 import com.example.maktaba.data.model.Book
+import kotlinx.coroutines.flow.Flow
 
 /**
  * Repository for managing book data
@@ -8,9 +9,11 @@ import com.example.maktaba.data.model.Book
  */
 interface BookRepository {
 
-    fun getAllBooks(): List<Book>
+    fun getAllBooks(): Flow<List<Book>>
 
     fun getBookByIsbn(isbn: String): Book?
 
     fun getLongBooks(): List<Book>
+
+    suspend fun addBook(book: Book)
 }
